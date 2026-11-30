@@ -205,8 +205,8 @@ export default function Home() {
           <div className="hud-panel flex-1 p-6 text-zinc-300 leading-relaxed">
             <p>Hi! I&apos;m a software engineer from Portugal interested in all things tech.</p>
             <p>I started programming by accident in 2021 when I started developing my first project, skyhud, and haven&apos;t stopped since.</p>
-            <p>What was once a small hobby quickly became one of my favorite things to do, having recently graduated from <a href="https://www.isep.ipp.pt/"><u>ISEP</u></a> with a telecommunications and informatics engineering degree where I further improved my skills and gained important knowledge in software development, networking and electronics.</p>
-            <p>Currently, I spend most of my time working on personal projects and learning new things.</p>
+            <p>What started as a small hobby quickly became one of my favorite things to do, having recently graduated from <a href="https://www.isep.ipp.pt/"><u>ISEP</u></a> with a telecommunications and informatics engineering degree where I further improved my skills and gained important knowledge in software development, networking and electronics.</p>
+            <p>These days I'm learning more about DevOps and infrastructure, and planning a small homelab to break things in (and then fix them again).</p>
           </div>
         </div>
       </Section>
