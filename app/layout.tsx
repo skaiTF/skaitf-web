@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Nunito } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./components/Header";
 import NightSky from "./components/NightSky";
@@ -9,10 +10,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const nunito = Nunito({
+// Self-hosted so builds don't depend on the font URLs Google Fonts returns.
+// Variable font (latin subset): one file covers both weights we use.
+const nunito = localFont({
+  src: "./fonts/Nunito-latin.woff2",
   variable: "--font-nunito",
-  weight: ["600", "700"],
-  subsets: ["latin"],
+  weight: "600 700",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
