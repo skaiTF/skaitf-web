@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { DeerMark } from "./Deer";
 
 const links = [
@@ -18,6 +19,7 @@ const links = [
 export default function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const pathname = usePathname();
 
   // Highlight the link for whichever section crosses the middle of the screen.
   useEffect(() => {
@@ -34,7 +36,7 @@ export default function Header() {
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return (
     <motion.header

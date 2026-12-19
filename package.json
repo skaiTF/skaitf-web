@@ -6,11 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "ai-usage": "node scripts/export-ai-usage.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@tailwindplus/elements": "^1.0.22",
     "framer-motion": "^12.23.25",
     "lucide-react": "^0.555.0",
     "next": "16.4.6",

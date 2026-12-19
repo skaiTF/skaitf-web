@@ -21,7 +21,7 @@ interface HeatmapProps {
   className?: string;
 }
 
-/** GitHub-style calendar heatmap in the HUD style, shared by the contribution and token graphs. */
+/** GitHub-style calendar heatmap in the HUD style. */
 export default function Heatmap({ header, weeks, formatTitle, className = "" }: HeatmapProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
 

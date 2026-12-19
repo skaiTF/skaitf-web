@@ -13,19 +13,27 @@ pnpm lint       # Run ESLint
 
 ## Architecture
 
-Single-page Next.js 16 portfolio site (App Router) with two scroll sections — a hero and a projects grid — plus a footer. No routing beyond the root page.
+Next.js 16 portfolio site (App Router, React 19) with a night-sky theme. The home page is a hero followed by scroll sections — About, Projects, Stats, Experience & Skills, Vault, Contact — and a footer. There is also a hidden `/secret` page (a canvas mini-game) and one API route.
 
-- `app/page.tsx` — main page, marked `"use client"`. Contains the `projects` array (add new projects here). Uses Framer Motion for entrance animations.
-- `app/components/ProjectCard.tsx` — reusable animated card linking to external GitHub projects.
-- `app/layout.tsx` — root layout with Geist Sans/Mono fonts (via `next/font/google`) and metadata.
-- `app/globals.css` — Tailwind v4 (`@import "tailwindcss"`), CSS variables for black/white theme, `.glass-card` utility class (frosted-glass effect), `.animate-bounce-slow` keyframe.
+- `app/page.tsx` — home page, marked `"use client"`. Holds the `projects`, `experience` and `skillGroups` arrays (edit content here). Uses Framer Motion for entrance animations.
+- `app/layout.tsx` — root layout: self-hosted Nunito (`next/font/local`, `app/fonts/Nunito-latin.woff2`) as the sans font, Geist Mono (`next/font/google`) as mono, metadata, and the `NightSky` background and `Header` rendered on every page.
+- `app/globals.css` — Tailwind v4 (`@import "tailwindcss"` + `@theme inline`), theme CSS variables (`--accent: #fe769c`, night/panel colours), the HUD classes, night-sky and bounce keyframes, and a `prefers-reduced-motion` block.
+- `app/components/`
+  - `Section.tsx` — animated section wrapper with id and title; nav links target these ids.
+  - `Header.tsx` — fixed nav with mobile menu; highlights the section in view via IntersectionObserver.
+  - `ProjectCard.tsx`, `ExperienceCard.tsx`, `SkillTag.tsx` — content cards and tags.
+  - `ContributionGraph.tsx` (`useContributions` hook) and `Heatmap.tsx` — GitHub contribution heatmap in the Stats section.
+  - `NightSky.tsx`, `Deer.tsx` — background scene and deer graphics (`DeerScene`, `DeerMark`).
+- `app/api/github/route.ts` + `app/lib/github.ts` — fetch GitHub contributions via the GraphQL API, cached for an hour. Needs `GITHUB_TOKEN`; returns 503 without it.
+- `app/secret/page.tsx` — password-gated game (`NEXT_PUBLIC_SECRET_PASSWORD`, Press Start 2P font).
 
 ## Key conventions
 
-- Tailwind v4 is used (PostCSS-based, `@import "tailwindcss"` syntax — not the v3 `@tailwind` directives).
+- Tailwind v4 is used (PostCSS-based, `@import "tailwindcss"` syntax — not the v3 `@tailwind` directives). Theme colours are exposed as utilities via `@theme inline` (e.g. `text-accent`).
 - All interactive/animated components use `"use client"` since Framer Motion requires it.
-- The `.glass-card` CSS class in `globals.css` is the shared visual style for project cards — extend it there rather than via inline Tailwind.
-- Icons come from `lucide-react`; animations from `framer-motion`.
+- Shared visual styles live in `globals.css`: `.hud-panel` (static panel), `.hud-card` (interactive card with hover bar), `.hud-tag` / `.skill-icon` (skill tags), `.hud-bar` (header), `.section-underline`. Extend these there rather than via inline Tailwind.
+- Icons come from `lucide-react` (skill icons from Simple Icons URLs); animations from `framer-motion`.
+- Env vars: `GITHUB_TOKEN` (server, for the Stats graph), `NEXT_PUBLIC_SECRET_PASSWORD` (`/secret`).
 
 ## Rules for AI Agents
 ### DO

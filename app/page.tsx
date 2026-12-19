@@ -7,7 +7,6 @@ import ProjectCard from "./components/ProjectCard";
 import ExperienceCard, { type Experience } from "./components/ExperienceCard";
 import SkillTag from "./components/SkillTag";
 import ContributionGraph, { useContributions } from "./components/ContributionGraph";
-//import TokenStats from "./components/TokenStats";
 import Section from "./components/Section";
 import { DeerScene } from "./components/Deer";
 import pfp from "./icon.png";
@@ -206,7 +205,7 @@ export default function Home() {
             <p>Hi! I&apos;m a software engineer from Portugal interested in all things tech.</p>
             <p>I started programming by accident in 2021 when I started developing my first project, skyhud, and haven&apos;t stopped since.</p>
             <p>What started as a small hobby quickly became one of my favorite things to do, having recently graduated from <a href="https://www.isep.ipp.pt/"><u>ISEP</u></a> with a telecommunications and informatics engineering degree where I further improved my skills and gained important knowledge in software development, networking and electronics.</p>
-            <p>These days I'm learning more about DevOps and infrastructure, and planning a small homelab to break things in (and then fix them again).</p>
+            <p>These days I&apos;m learning more about DevOps and infrastructure, and planning a small homelab to break things in (and then fix them again).</p>
           </div>
         </div>
       </Section>
@@ -298,7 +297,7 @@ export default function Home() {
           Source
         </a>
         <span className="mx-2 text-zinc-700">{"•"}</span>
-        <span>{"©"} {year} Miguel &quot;skai&quot; Silva</span>
+        <span suppressHydrationWarning>{"©"} {year} Miguel &quot;skai&quot; Silva</span>
       </footer>
       </div>
     </div>
