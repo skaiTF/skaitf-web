@@ -7,7 +7,7 @@ import ProjectCard from "./components/ProjectCard";
 import ExperienceCard, { type Experience } from "./components/ExperienceCard";
 import SkillTag from "./components/SkillTag";
 import ContributionGraph, { useContributions } from "./components/ContributionGraph";
-import TokenStats from "./components/TokenStats";
+//import TokenStats from "./components/TokenStats";
 import Section from "./components/Section";
 import { DeerScene } from "./components/Deer";
 import pfp from "./icon.png";
@@ -227,7 +227,6 @@ export default function Home() {
       </Section>
 
       <Section id="stats" title="Stats">
-        <TokenStats />
         <ContributionGraph state={contributions} />
       </Section>
 

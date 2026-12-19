@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T12:53:35.684Z",
+  "updatedAt": "2026-12-19T11:13:54.280Z",
   "days": {
     "2026-11-11": {
       "input": 510,
@@ -30,6 +30,18 @@
       "output": 7352,
       "cacheWrite": 37359,
       "cacheRead": 1121109
+    },
+    "2026-12-04": {
+      "input": 588,
+      "output": 236424,
+      "cacheWrite": 491849,
+      "cacheRead": 51393846
+    },
+    "2026-12-11": {
+      "input": 20,
+      "output": 4062,
+      "cacheWrite": 169237,
+      "cacheRead": 1533353
     }
   }
 }
