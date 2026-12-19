@@ -1,14 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #141b33;
+  --background: #050505;
   --foreground: #ffffff;
   --accent: #fe769c;
-  --night-top: #141b33;
-  --night-bottom: #3a3657;
-  --ground: #0b0b14;
-  --panel: rgba(8, 10, 20, 0.45);
-  --panel-hover: rgba(8, 10, 20, 0.6);
+  --ground: #050505;
+  --panel: rgba(10, 10, 10, 0.45);
+  --panel-hover: rgba(10, 10, 10, 0.6);
 }
 
 @theme inline {
@@ -20,7 +18,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   /* Keep anchored sections from hiding under the fixed header */
   scroll-padding-top: 3.5rem;
 }
@@ -60,12 +57,26 @@ body {
   transition: width 0.35s ease;
 }
 
-.hud-card:hover {
+.hud-card:hover,
+.hud-card:focus-visible {
   background: var(--panel-hover);
 }
 
-.hud-card:hover::after {
+.hud-card:hover::after,
+.hud-card:focus-visible::after {
   width: 100%;
+}
+
+/* Visible keyboard focus for every link and button, in the accent colour */
+:where(a, button):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Cards show focus with their hover styles (fill + level bar) instead of an outline */
+.hud-card:focus-visible {
+  outline: none;
 }
 
 /* Square skill tag, used in the Skills section and on project cards */
@@ -119,52 +130,9 @@ body {
   background: linear-gradient(to right, var(--accent) 65%, rgba(255, 255, 255, 0.2) 65%);
 }
 
-/* Fixed night sky behind the whole page */
-.night-sky {
-  background: linear-gradient(to bottom, var(--night-top) 0%, var(--night-bottom) 100%);
-}
-
-.night-sky::before,
-.night-sky::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  animation: twinkle 5s ease-in-out infinite alternate;
-}
-
-.night-sky::before {
-  background-image:
-    radial-gradient(circle at 20px 30px, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 140px 90px, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 80px 190px, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 210px 150px, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 180px 230px, rgba(255, 255, 255, 0.9) 0 1px, transparent 1.5px);
-  background-size: 250px 250px;
-}
-
-.night-sky::after {
-  background-image:
-    radial-gradient(circle at 60px 70px, rgba(255, 255, 255, 1) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 300px 40px, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 250px 320px, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 370px 210px, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px);
-  background-size: 420px 420px;
-  animation-duration: 7s;
-  animation-delay: -3s;
-}
-
-@keyframes twinkle {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0.35;
-  }
-}
-
-/* Content below the hero sits on the ground, fading back into the sky */
+/* Content below the hero starts on the photo's black ground, then lets the photo show through */
 .below-hero {
-  background: linear-gradient(to bottom, var(--ground) 0, rgba(11, 11, 20, 0.75) 32rem);
+  background: linear-gradient(to bottom, var(--ground) 0, rgba(5, 5, 5, 0.75) 32rem);
 }
 
 /* Bounce animation for scroll indicator */
@@ -181,10 +149,92 @@ body {
   animation: bounce 2s ease-in-out infinite;
 }
 
+/* Smooth anchor scrolling only for users who have not asked for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .night-sky::before,
-  .night-sky::after,
   .animate-bounce-slow {
     animation: none;
   }
+}
+
+/* Rendered Markdown in blog posts (app/blog/[slug]) */
+.blog-content {
+  color: #d4d4d8;
+  line-height: 1.75;
+  font-weight: 400;
+}
+.blog-content > * + * {
+  margin-top: 1.25em;
+}
+.blog-content h2,
+.blog-content h3,
+.blog-content h4 {
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 2em;
+}
+.blog-content h2 { font-size: 1.5rem; }
+.blog-content h3 { font-size: 1.25rem; }
+.blog-content h4 { font-size: 1.1rem; }
+.blog-content strong {
+  color: #fff;
+  font-weight: 700;
+}
+.blog-content a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.5em;
+}
+.blog-content ul { list-style: square; }
+.blog-content ol { list-style: decimal; }
+.blog-content li + li { margin-top: 0.4em; }
+.blog-content li::marker { color: var(--accent); }
+.blog-content blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1em;
+  color: #a1a1aa;
+}
+.blog-content code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875em;
+  background: var(--panel);
+  padding: 0.15em 0.35em;
+  border-radius: 2px;
+}
+.blog-content pre {
+  background: var(--panel);
+  padding: 1em;
+  border-radius: 2px;
+  overflow-x: auto;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.blog-content pre code {
+  background: none;
+  padding: 0;
+}
+.blog-content img {
+  max-width: 100%;
+  border-radius: 2px;
+}
+.blog-content hr {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+.blog-content table {
+  border-collapse: collapse;
+}
+.blog-content th,
+.blog-content td {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.4em 0.8em;
 }

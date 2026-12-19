@@ -1,14 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, MotionConfig } from "framer-motion";
 import Image from "next/image";
-import { Mail, Github, ChevronDown, Lock } from "lucide-react";
+import { Mail, Github, ChevronDown } from "lucide-react";
 import ProjectCard from "./components/ProjectCard";
 import ExperienceCard, { type Experience } from "./components/ExperienceCard";
 import SkillTag from "./components/SkillTag";
 import ContributionGraph, { useContributions } from "./components/ContributionGraph";
 import Section from "./components/Section";
-import { DeerScene } from "./components/Deer";
 import pfp from "./icon.png";
 
 const projects = [
@@ -147,10 +146,10 @@ export default function Home() {
   const contributions = useContributions();
 
   return (
+    // reducedMotion="user": Framer skips transform/layout animations when the OS asks for reduced motion
+    <MotionConfig reducedMotion="user">
     <div className="text-white">
       <section className="relative min-h-screen flex items-center overflow-hidden px-6">
-        <DeerScene className="absolute inset-x-0 bottom-0 h-48 w-full md:h-72" />
-
         <motion.div
           className="relative mx-auto w-full max-w-5xl text-left"
           initial={{ opacity: 0, y: 20 }}
@@ -258,13 +257,6 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="vault" title="Vault">
-        <div className="hud-panel flex flex-col items-center justify-center gap-3 p-12 text-center">
-          <Lock size={28} className="text-zinc-600" />
-          <p className="text-zinc-500">My Obsidian vault. Coming soon.</p>
-        </div>
-      </Section>
-
       <Section id="contact" title="Contact">
         <div className="hud-panel flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-zinc-300">Want to get in touch? Reach out.</p>
@@ -298,8 +290,22 @@ export default function Home() {
         </a>
         <span className="mx-2 text-zinc-700">{"•"}</span>
         <span suppressHydrationWarning>{"©"} {year} Miguel &quot;skai&quot; Silva</span>
+        <span className="mx-2 text-zinc-700">{"•"}</span>
+        {/* Background photo (public/bg.jpg) credit */}
+        <span>
+          Background photo by William Isted on{" "}
+          <a
+            href="https://unsplash.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 hover:text-accent transition-colors"
+          >
+            Unsplash
+          </a>
+        </span>
       </footer>
       </div>
     </div>
+    </MotionConfig>
   );
 }

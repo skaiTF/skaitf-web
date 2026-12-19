@@ -3,7 +3,7 @@ import { Geist_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Header from "./components/Header";
-import NightSky from "./components/NightSky";
+import Background from "./components/Background";
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${nunito.variable} ${geistMono.variable}`}>
       <body className="antialiased">
-        <NightSky />
+        <Background />
         <Header />
         {children}
       </body>

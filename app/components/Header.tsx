@@ -1,19 +1,20 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { DeerMark } from "./Deer";
 
-const links = [
-  { label: "About", id: "about" },
-  { label: "Projects", id: "projects" },
-  { label: "Stats", id: "stats" },
-  { label: "Experience", id: "experience" },
-  { label: "Vault", id: "vault" },
-  { label: "Contact", id: "contact" },
+// Links with an `id` jump to a section on the home page; the others are separate pages.
+const links: { label: string; href: string; id?: string }[] = [
+  { label: "About", href: "/#about", id: "about" },
+  { label: "Projects", href: "/#projects", id: "projects" },
+  { label: "Stats", href: "/#stats", id: "stats" },
+  { label: "Experience", href: "/#experience", id: "experience" },
+  { label: "Blog", href: "/blog" },
+  { label: "Contact", href: "/#contact", id: "contact" },
 ];
 
 export default function Header() {
@@ -32,13 +33,19 @@ export default function Header() {
       { rootMargin: "-50% 0px -50% 0px" }
     );
     for (const { id } of links) {
-      const el = document.getElementById(id);
+      const el = id && document.getElementById(id);
       if (el) observer.observe(el);
     }
     return () => observer.disconnect();
   }, [pathname]);
 
+  // Section links are active only on the home page; page links when on that page.
+  const isActive = (link: (typeof links)[number]) =>
+    link.id ? pathname === "/" && active === link.id : pathname.startsWith(link.href);
+
   return (
+    // Header lives in the root layout, outside the page's MotionConfig, so it needs its own
+    <MotionConfig reducedMotion="user">
     <motion.header
       className="hud-bar fixed inset-x-0 top-0 z-50"
       initial={{ opacity: 0, y: -20 }}
@@ -56,19 +63,19 @@ export default function Header() {
 
         <ul className="hidden items-center gap-6 md:flex">
           {links.map((link) => {
-            const isActive = active === link.id;
+            const linkActive = isActive(link);
             return (
-              <li key={link.id}>
+              <li key={link.href}>
                 <a
-                  href={`/#${link.id}`}
+                  href={link.href}
                   className={`relative py-1 text-sm transition-colors duration-200 hover:text-accent ${
-                    isActive ? "text-white" : "text-zinc-400"
+                    linkActive ? "text-white" : "text-zinc-400"
                   }`}
                 >
                   {link.label}
                   <span
                     className={`absolute inset-x-0 -bottom-0.5 h-0.5 bg-accent transition-transform duration-300 origin-left ${
-                      isActive ? "scale-x-100" : "scale-x-0"
+                      linkActive ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
                 </a>
@@ -99,12 +106,12 @@ export default function Header() {
             transition={{ duration: 0.2 }}
           >
             {links.map((link) => (
-              <li key={link.id}>
+              <li key={link.href}>
                 <a
-                  href={`/#${link.id}`}
+                  href={link.href}
                   onClick={() => setOpen(false)}
                   className={`block border-l-2 py-2 pl-3 text-sm transition-colors hover:text-accent ${
-                    active === link.id ? "border-accent text-white" : "border-transparent text-zinc-400"
+                    isActive(link) ? "border-accent text-white" : "border-transparent text-zinc-400"
                   }`}
                 >
                   {link.label}
@@ -115,5 +122,6 @@ export default function Header() {
         )}
       </AnimatePresence>
     </motion.header>
+    </MotionConfig>
   );
 }

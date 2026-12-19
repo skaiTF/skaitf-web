@@ -13,18 +13,20 @@ pnpm lint       # Run ESLint
 
 ## Architecture
 
-Next.js 16 portfolio site (App Router, React 19) with a night-sky theme. The home page is a hero followed by scroll sections — About, Projects, Stats, Experience & Skills, Vault, Contact — and a footer. There is also a hidden `/secret` page (a canvas mini-game) and one API route.
+Next.js 16 portfolio site (App Router, React 19) with a dark photo background (`public/bg.jpg`). The home page is a hero followed by scroll sections — About, Projects, Stats, Experience & Skills, Contact — and a footer. There is also a Markdown blog at `/blog`, a hidden `/secret` page (a canvas mini-game) and one API route.
 
 - `app/page.tsx` — home page, marked `"use client"`. Holds the `projects`, `experience` and `skillGroups` arrays (edit content here). Uses Framer Motion for entrance animations.
-- `app/layout.tsx` — root layout: self-hosted Nunito (`next/font/local`, `app/fonts/Nunito-latin.woff2`) as the sans font, Geist Mono (`next/font/google`) as mono, metadata, and the `NightSky` background and `Header` rendered on every page.
-- `app/globals.css` — Tailwind v4 (`@import "tailwindcss"` + `@theme inline`), theme CSS variables (`--accent: #fe769c`, night/panel colours), the HUD classes, night-sky and bounce keyframes, and a `prefers-reduced-motion` block.
+- `app/layout.tsx` — root layout: self-hosted Nunito (`next/font/local`, `app/fonts/Nunito-latin.woff2`) as the sans font, Geist Mono (`next/font/google`) as mono, metadata, and the `Background` photo and `Header` rendered on every page.
+- `app/globals.css` — Tailwind v4 (`@import "tailwindcss"` + `@theme inline`), theme CSS variables (`--accent: #fe769c`, ground/panel colours), the HUD classes, the bounce keyframe, and a `prefers-reduced-motion` block.
 - `app/components/`
   - `Section.tsx` — animated section wrapper with id and title; nav links target these ids.
   - `Header.tsx` — fixed nav with mobile menu; highlights the section in view via IntersectionObserver.
   - `ProjectCard.tsx`, `ExperienceCard.tsx`, `SkillTag.tsx` — content cards and tags.
   - `ContributionGraph.tsx` (`useContributions` hook) and `Heatmap.tsx` — GitHub contribution heatmap in the Stats section.
-  - `NightSky.tsx`, `Deer.tsx` — background scene and deer graphics (`DeerScene`, `DeerMark`).
+  - `Background.tsx` — fixed full-screen `next/image` of `public/bg.jpg`.
+  - `Deer.tsx` — deer glyphs: `DeerMark` (header logo) and `Antler` (section headings).
 - `app/api/github/route.ts` + `app/lib/github.ts` — fetch GitHub contributions via the GraphQL API, cached for an hour. Needs `GITHUB_TOKEN`; returns 503 without it.
+- `app/blog/` + `app/lib/blog.ts` — blog. Posts are `content/blog/<slug>.md` with `title`, `date` (YYYY-MM-DD) and optional `description` front matter, parsed with `gray-matter` and rendered with `marked`; files starting with `_` are skipped. Pages are static (`generateStaticParams`). Post body styles are `.blog-content` in `globals.css`.
 - `app/secret/page.tsx` — password-gated game (`NEXT_PUBLIC_SECRET_PASSWORD`, Press Start 2P font).
 
 ## Key conventions

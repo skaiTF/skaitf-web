@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "framer-motion": "^12.23.25",
+    "gray-matter": "^4.0.3",
     "lucide-react": "^0.555.0",
+    "marked": "^18.4.2",
     "next": "16.4.6",
     "react": "19.2.0",
     "react-dom": "19.2.0"
