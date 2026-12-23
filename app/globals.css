@@ -23,6 +23,9 @@ html {
 }
 
 body {
+  /* Keeps the -z-10 Background photo above this background, even when something
+     (e.g. a dark-mode extension) sets a background on <html> */
+  isolation: isolate;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
